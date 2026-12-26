@@ -1,4 +1,4 @@
-<!DOCTYPEhtml>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -14,7 +14,7 @@
         .time-btn.selected { background: #d4a373; color: white; border-color: #d4a373; }
         textarea { width: 100%; padding: 12px; margin: 15px 0; border: 1px solid #ccc; border-radius: 10px; box-sizing: border-box; font-size: 14px; }
         .screen { display: none; }
-        .screen.active { display: black; }
+        .screen.active { display: block; }
     </style>
 </head>
 <body>
@@ -31,7 +31,7 @@
     <div id="screen2" class="screen">
         <h2>Le Plan 🍽️</h2>
         <p>Libreville — Avant le 1er janvier.</p>
-        <button class="time-btn" onclick="selectTime(this, '14:30'">14:30</button>
+        <button class="time-btn" onclick="selectTime(this, '14:30')">14:30</button>
         <button class="time-btn" onclick="selectTime(this, '15:00')">15:00</button>
         <button class="time-btn" onclick="selectTime(this, '17:30')">17:30</button>
         <button class="btn-oui" onclick="nextScreen(3)">Suivant</button>
