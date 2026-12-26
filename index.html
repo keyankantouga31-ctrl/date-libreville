@@ -83,9 +83,9 @@
         .buttons-container {
             display: flex;
             justify-content: center;
+            align-items: center;
             gap: 20px;
-            position: relative;
-            min-height: 60px;
+            min-height: 80px;
         }
 
         button {
@@ -105,7 +105,7 @@
         #btn-no {
             background-color: var(--btn-non-bg);
             color: var(--text-secondary);
-            position: absolute;
+            position: relative;
         }
 
         #message-box {
@@ -192,10 +192,7 @@
         const name = document.getElementById('guest-name').value || "Quelqu'un";
         const time = document.querySelector('input[name="time"]:checked').value;
         const text = `Coucou ! Je confirme pour notre date à Libreville. Je choisis le créneau de ${time}. Signé : ${name}`;
-        
-        // Remplace le numéro ci-dessous par TON numéro WhatsApp au format international (ex: 241077000000)
         const myPhoneNumber = "241XXXXXXXXX"; 
-        
         const url = `https://wa.me/${myPhoneNumber}?text=${encodeURIComponent(text)}`;
         window.location.href = url;
     }
