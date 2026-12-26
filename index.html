@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitation Spéciale</title>
+    <style>
+        :root {
+            --bg-color: #FDFBF7;
+            --card-bg: #FFFFFF;
+            --text-primary: #2C2220;
+            --text-secondary: #736966;
+            --accent-primary: #8C2D38;
+            --accent-secondary: #D4A373;
+            --btn-non-bg: #EAE3DD;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            padding: 2rem;
+            box-sizing: border-box;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            background-color: var(--bg-color);
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        label:hover {
+            background-color: #F5EFEB;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: var(--accent-primary);
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #btn-yes {
+            background-color: var(--accent-primary);
+            color: #FFF;
+        }
+
+        #btn-no {
+            background-color: var(--btn-non-bg);
+            color: var(--text-secondary);
+            position: absolute;
+        }
+
+        #message-box {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DDD;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-sizing: border-box;
+        }
+
+        .btn-confirm {
+            background-color: var(--accent-secondary);
+            color: white;
+            width: 100%;
+        }
+
+        .whatsapp-link {
+            display: inline-block;
+            margin-top: 1rem;
+            text-decoration: none;
+            color: var(--accent-primary);
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--accent-primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="screen1">
+    <h1>Pour toi... ✨</h1>
+    <p>Ça te dit un date avec moi ? <br><span style="font-size: 0.9rem; color: #999;">(dire non ne sert à rien mais tu peux essayer)</span></p>
+    
+    <div class="buttons-container">
+        <button id="btn-yes" onclick="showScreen('screen2')">Oui</button>
+        <button id="btn-no" onmouseover="moveButton()">Non</button>
+    </div>
+</div>
+
+<div class="container" id="screen2" style="display: none;">
+    <h1>Le Plan 🍽️</h1>
+    <p>Libreville — Avant le 1er janvier.</p>
+    
+    <div class="options-group">
+        <label><input type="radio" name="time" value="14:30" checked><span>14:30</span></label>
+        <label><input type="radio" name="time" value="15:00"><span>15:00</span></label>
+        <label><input type="radio" name="time" value="17:30"><span>17:30</span></label>
+    </div>
+
+    <button id="btn-yes" onclick="showScreen('screen3')">Suivant</button>
+</div>
+
+<div class="container" id="screen3" style="display: none;">
+    <h1>C'est noté ! 🥂</h1>
+    <p>Mets ton prénom et valide pour m'envoyer ton choix.</p>
+    
+    <input type="text" id="guest-name" placeholder="Ton prénom...">
+    <button class="btn-confirm" onclick="sendWhatsApp()">Confirmer mon choix</button>
+    <br>
+    <a href="#" class="whatsapp-link" id="wa-link" target="_blank">Ou envoyer directement via WhatsApp</a>
+</div>
+
+<script>
+    function showScreen(screenId) {
+        document.getElementById('screen1').style.display = 'none';
+        document.getElementById('screen2').style.display = 'none';
+        document.getElementById('screen3').style.display = 'none';
+        document.getElementById(screenId).style.display = 'block';
+    }
+
+    function moveButton() {
+        const btnNo = document.getElementById('btn-no');
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 200 - 100;
+        btnNo.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function sendWhatsApp() {
+        const name = document.getElementById('guest-name').value || "Quelqu'un";
+        const time = document.querySelector('input[name="time"]:checked').value;
+        const text = `Coucou ! Je confirme pour notre date à Libreville. Je choisis le créneau de ${time}. Signé : ${name}`;
+        
+        // Remplace le numéro ci-dessous par TON numéro WhatsApp au format international (ex: 241077000000)
+        const myPhoneNumber = "241XXXXXXXXX"; 
+        
+        const url = `https://wa.me/${myPhoneNumber}?text=${encodeURIComponent(text)}`;
+        window.location.href = url;
+    }
+</script>
+
+</body>
+</html>
