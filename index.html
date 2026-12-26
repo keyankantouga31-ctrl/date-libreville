@@ -3,71 +3,315 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Date avec moi ✨</title>
+    <title>Un moment rien qu'à nous... ✨</title>
     <style>
-        body { font-family: sans-serif; text-align: center; padding: 50px 20px; background: #fff0eb; }
-        .card { max-width: 400px; margin: auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-        button, a.btn { display: block; width: 100%; margin: 15px 0; padding: 15px; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; text-decoration: none; text-align: center; }
-        .btn-oui { background: #d4a373; color: white; }
-        .btn-non { background: #e9edc9; color: #555; }
-        .time-btn { background: #fdf0ed; color: #333; border: 1px solid #e5d3cf; }
-        .time-btn.selected { background: #d4a373; color: white; border-color: #d4a373; }
-        textarea { width: 100%; padding: 12px; margin: 15px 0; border: 1px solid #ccc; border-radius: 10px; box-sizing: border-box; font-size: 14px; }
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Poppins:wght@300;500;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #fff0f3, #ffe3e8, #ffd6dc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            margin: 0;
+            color: #5c303f;
+        }
+
+        .container {
+            max-width: 450px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(212, 110, 131, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1, h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: #a82046;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #7a4657;
+            margin-bottom: 30px;
+        }
+
+        .buttons-container {
+            position: relative;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff4d6d, #d90429);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(217, 4, 41, 0.3);
+        }
+
+        .btn-no {
+            position: absolute;
+            right: 20px;
+            background: #e8e8e8;
+            color: #666;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        #tease-text {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #d90429;
+            min-height: 24px;
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
         .screen { display: none; }
-        .screen.active { display: block; }
+        .screen.active { display: block; animation: fadeIn 0.8s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Formulaires personnalisation */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #8c4b61;
+        }
+
+        input[type="text"], input[type="time"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ffd6dc;
+            border-radius: 15px;
+            box-sizing: border-box;
+            font-family: inherit;
+            background: #fff;
+            color: #5c303f;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #ff4d6d;
+            box-shadow: 0 0 10px rgba(255, 77, 109, 0.2);
+        }
+
+        /* Explosion de fleurs/cœurs */
+        .explosion-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 100;
+            display: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 2rem;
+            animation: shoot 1.5s ease-out forwards;
+        }
+
+        @keyframes shoot {
+            0% { transform: translate(50vw, 50vh) scale(0); opacity: 1; }
+            100% { transform: translate(var(--endX), var(--endY)) scale(2); opacity: 0; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- Écran 1 : Question -->
-    <div id="screen1" class="screen active">
-        <h2>Pour toi... ✨</h2>
-        <p>Ça te dit un date avec moi ?</p>
-        <button class="btn-oui" onclick="nextScreen(2)">Oui</button>
-        <button class="btn-non" onclick="alert('Retente ta chance ! 😉')">Non</button>
-    </div>
+    <!-- Animation d'explosion -->
+    <div class="explosion-container" id="particles"></div>
 
-    <!-- Écran 2 : Choix de l'heure -->
-    <div id="screen2" class="screen">
-        <h2>Le Plan 🍽️</h2>
-        <p>Libreville — Avant le 1er janvier.</p>
-        <button class="time-btn" onclick="selectTime(this, '14:30')">14:30</button>
-        <button class="time-btn" onclick="selectTime(this, '15:00')">15:00</button>
-        <button class="time-btn" onclick="selectTime(this, '17:30')">17:30</button>
-        <button class="btn-oui" onclick="nextScreen(3)">Suivant</button>
-    </div>
+    <div class="container">
+        <!-- Écran 1 : La question et le bouton fuyant -->
+        <div id="screen1" class="screen active">
+            <h2>Pour toi... ✨</h2>
+            <p>Ça te dirait qu'on s'offre un moment rien qu'à nous ?</p>
+            
+            <div class="buttons-container">
+                <button class="btn btn-yes" onclick="triggerYes()">Ouiiii ! 💖</button>
+                <button class="btn btn-no" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">Non</button>
+            </div>
+            <div id="tease-text"></div>
+        </div>
 
-    <!-- Écran 3 : Nom, message et validation -->
-    <div id="screen3" class="screen">
-        <h2>C'est noté ! 🥂</h2>
-        <p>Mets ton prénom et ce que tu penses pour valider.</p>
-        <input type="text" id="nameInput" placeholder="Ton prénom...">
-        <textarea id="messageInput" rows="4" placeholder="Dis-moi ce que tu en penses ou ce que tu aimerais faire..."></textarea>
-        <button class="btn-oui" onclick="sendWhatsApp()">Confirmer mon choix</button>
+        <!-- Écran 2 : Personnalisation (Heure, Lieu, Idées) -->
+        <div id="screen2" class="screen">
+            <h2>À tes conditions... 🌹</h2>
+            <p>Dis-moi tout pour que ce soit parfait.</p>
+            
+            <div class="form-group">
+                <label for="timeInput">Choisis l'heure :</label>
+                <input type="time" id="timeInput" value="15:00">
+            </div>
+
+            <div class="form-group">
+                <label for="placeInput">L'endroit rêvé :</label>
+                <input type="text" id="placeInput" placeholder="Ex: Un café cosy, une balade au bord de mer...">
+            </div>
+
+            <div class="form-group">
+                <label for="thoughtsInput">Ce que tu attends / Tes envies :</label>
+                <textarea id="thoughtsInput" placeholder="Dis-moi ce que tu penses et ce qui te ferait plaisir..."></textarea>
+            </div>
+
+            <button class="btn btn-yes" onclick="nextScreen(3)">Validons le plan ✨</button>
+        </div>
+
+        <!-- Écran 3 : Nom et envoi -->
+        <div id="screen3" class="screen">
+            <h2>Presque prêt... 💌</h2>
+            <p>Mets ton petit nom pour sceller l'invitation.</p>
+
+            <div class="form-group">
+                <label for="nameInput">Ton prénom :</label>
+                <input type="text" id="nameInput" placeholder="Ex: Kurly...">
+            </div>
+
+            <button class="btn btn-yes" onclick="sendWhatsApp()">Envoyer l'invitation sur WhatsApp 🚀</button>
+        </div>
     </div>
 
     <script>
-        let selectedTime = "non défini";
+        const teasingMessages = [
+            "Oups, raté ! 😉",
+            "Tu es sûre de ne pas vouloir cliquer sur Oui ?",
+            "Arrête d'essayer, le Oui est le seul choix !",
+            "Il est fatigué à force de fuir...",
+            "Allez, avoue que tu as envie de dire Oui !",
+            "Trop lent ! Essaie encore ✨",
+            "Même pas peur ! Le bouton Oui n'attend que toi."
+        ];
+
+        let clickCount = 0;
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const tease = document.getElementById('tease-text');
+            
+            // Déplacement aléatoire dans la zone
+            const maxX = (window.innerWidth / 4);
+            const maxY = 150;
+            const newX = (Math.random() - 0.5) * window.innerWidth * 0.4;
+            const newY = (Math.random() - 0.5) * 250;
+            
+            btn.style.transform = `translate(${newX}px, ${newY}px)`;
+
+            // Changement de texte taquin
+            tease.textContent = teasingMessages[clickCount % teasingMessages.length];
+            tease.style.opacity = '1';
+            clickCount++;
+        }
+
+        function triggerYes() {
+            // Cacher le texte taquin s'il était affiché
+            document.getElementById('tease-text').style.opacity = '0';
+            
+            // Lancer l'explosion de fleurs/cœurs
+            startExplosion();
+            
+            // Passer à l'écran suivant après une courte pause pour profiter de l'effet
+            setTimeout(() => {
+                nextScreen(2);
+            }, 500);
+        }
+
+        function startExplosion() {
+            const container = document.getElementById('particles');
+            container.innerHTML = '';
+            container.style.display = 'block';
+
+            const items = ['🌸', '✨', '💖', '💐', '🌺', '⭐'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = items[Math.floor(Math.random() * items.length)];
+                
+                // Trajectoires aléatoires
+                const endX = (Math.random() - 0.5) * 800;
+                const endY = (Math.random() - 0.5) * 800;
+                particle.style.setProperty('--endX', `${endX}px`);
+                particle.style.setProperty('--endY', `${endY}px`);
+                
+                particle.style.left = `${Math.random() * 40 + 30}%`;
+                particle.style.top = `${Math.random() * 40 + 30}%`;
+                
+                container.appendChild(particle);
+            }
+
+            setTimeout(() => {
+                container.style.display = 'none';
+            }, 1500);
+        }
 
         function nextScreen(screenNumber) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById('screen' + screenNumber).classList.add('active');
         }
 
-        function selectTime(button, time) {
-            document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
-            button.classList.add('selected');
-            selectedTime = time;
-        }
-
         function sendWhatsApp() {
-            const name = document.getElementById('nameInput').value || "Quelqu'un";
-            const message = document.getElementById('messageInput').value || "Aucun message particulier";
+            const name = document.getElementById('nameInput').value || "Une invitée mystère";
+            const time = document.getElementById('timeInput').value || "Non défini";
+            const place = document.getElementById('placeInput').value || "Lieu surprise";
+            const thoughts = document.getElementById('thoughtsInput').value || "Aucune précision";
             
-            // Ton numéro est bien intégré ici
+            // Ton numéro est parfaitement intégré ici
             const phone = "24174492629"; 
             
-            const text = `🎉 *Invitation validée* !\n\n👤 *Nom* : ${name}\n⏰ *Horaire* : ${selectedTime}\n💬 *Message* : ${message}`;
+            const text = `🎉 *Nouveau Date Validé* !\n\n` +
+                         `👤 *Invitée* : ${name}\n` +
+                         `⏰ *Horaire choisi* : ${time}\n` +
+                         `📍 *Lieu rêvé* : ${place}\n` +
+                         `💭 *Ce qu'elle en pense / Ses envies* : \n${thoughts}`;
             
             const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
             window.location.href = url;
