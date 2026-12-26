@@ -1,202 +1,77 @@
-<!DOCTYPE html>
+<!DOCTYPEhtml>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invitation Spéciale</title>
+    <title>Date avec moi ✨</title>
     <style>
-        :root {
-            --bg-color: #FDFBF7;
-            --card-bg: #FFFFFF;
-            --text-primary: #2C2220;
-            --text-secondary: #736966;
-            --accent-primary: #8C2D38;
-            --accent-secondary: #D4A373;
-            --btn-non-bg: #EAE3DD;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            font-family: 'Georgia', serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 450px;
-            text-align: center;
-            padding: 2rem;
-            box-sizing: border-box;
-            background-color: var(--card-bg);
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        }
-
-        h1 {
-            font-size: 1.8rem;
-            color: var(--accent-primary);
-            margin-bottom: 1rem;
-        }
-
-        p {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
-
-        .options-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 2rem;
-        }
-
-        label {
-            display: block;
-            background-color: var(--bg-color);
-            padding: 12px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        label:hover {
-            background-color: #F5EFEB;
-        }
-
-        input[type="radio"] {
-            display: none;
-        }
-
-        input[type="radio"]:checked + span {
-            font-weight: bold;
-            color: var(--accent-primary);
-        }
-
-        .buttons-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            min-height: 80px;
-        }
-
-        button {
-            border: none;
-            padding: 12px 30px;
-            font-size: 1rem;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        #btn-yes {
-            background-color: var(--accent-primary);
-            color: #FFF;
-        }
-
-        #btn-no {
-            background-color: var(--btn-non-bg);
-            color: var(--text-secondary);
-            position: relative;
-        }
-
-        #message-box {
-            display: none;
-            margin-top: 2rem;
-        }
-
-        input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #DDD;
-            border-radius: 10px;
-            margin-bottom: 1rem;
-            box-sizing: border-box;
-        }
-
-        .btn-confirm {
-            background-color: var(--accent-secondary);
-            color: white;
-            width: 100%;
-        }
-
-        .whatsapp-link {
-            display: inline-block;
-            margin-top: 1rem;
-            text-decoration: none;
-            color: var(--accent-primary);
-            font-size: 0.9rem;
-            border-bottom: 1px solid var(--accent-primary);
-        }
+        body { font-family: sans-serif; text-align: center; padding: 50px 20px; background: #fff0eb; }
+        .card { max-width: 400px; margin: auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        button, a.btn { display: block; width: 100%; margin: 15px 0; padding: 15px; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; text-decoration: none; text-align: center; }
+        .btn-oui { background: #d4a373; color: white; }
+        .btn-non { background: #e9edc9; color: #555; }
+        .time-btn { background: #fdf0ed; color: #333; border: 1px solid #e5d3cf; }
+        .time-btn.selected { background: #d4a373; color: white; border-color: #d4a373; }
+        textarea { width: 100%; padding: 12px; margin: 15px 0; border: 1px solid #ccc; border-radius: 10px; box-sizing: border-box; font-size: 14px; }
+        .screen { display: none; }
+        .screen.active { display: black; }
     </style>
 </head>
 <body>
 
-<div class="container" id="screen1">
-    <h1>Pour toi... ✨</h1>
-    <p>Ça te dit un date avec moi ? <br><span style="font-size: 0.9rem; color: #999;">(dire non ne sert à rien mais tu peux essayer)</span></p>
-    
-    <div class="buttons-container">
-        <button id="btn-yes" onclick="showScreen('screen2')">Oui</button>
-        <button id="btn-no" onmouseover="moveButton()">Non</button>
-    </div>
-</div>
-
-<div class="container" id="screen2" style="display: none;">
-    <h1>Le Plan 🍽️</h1>
-    <p>Libreville — Avant le 1er janvier.</p>
-    
-    <div class="options-group">
-        <label><input type="radio" name="time" value="14:30" checked><span>14:30</span></label>
-        <label><input type="radio" name="time" value="15:00"><span>15:00</span></label>
-        <label><input type="radio" name="time" value="17:30"><span>17:30</span></label>
+    <!-- Écran 1 : Question -->
+    <div id="screen1" class="screen active">
+        <h2>Pour toi... ✨</h2>
+        <p>Ça te dit un date avec moi ?</p>
+        <button class="btn-oui" onclick="nextScreen(2)">Oui</button>
+        <button class="btn-non" onclick="alert('Retente ta chance ! 😉')">Non</button>
     </div>
 
-    <button id="btn-yes" onclick="showScreen('screen3')">Suivant</button>
-</div>
+    <!-- Écran 2 : Choix de l'heure -->
+    <div id="screen2" class="screen">
+        <h2>Le Plan 🍽️</h2>
+        <p>Libreville — Avant le 1er janvier.</p>
+        <button class="time-btn" onclick="selectTime(this, '14:30'">14:30</button>
+        <button class="time-btn" onclick="selectTime(this, '15:00')">15:00</button>
+        <button class="time-btn" onclick="selectTime(this, '17:30')">17:30</button>
+        <button class="btn-oui" onclick="nextScreen(3)">Suivant</button>
+    </div>
 
-<div class="container" id="screen3" style="display: none;">
-    <h1>C'est noté ! 🥂</h1>
-    <p>Mets ton prénom et valide pour m'envoyer ton choix.</p>
-    
-    <input type="text" id="guest-name" placeholder="Ton prénom...">
-    <button class="btn-confirm" onclick="sendWhatsApp()">Confirmer mon choix</button>
-    <br>
-    <a href="#" class="whatsapp-link" id="wa-link" target="_blank">Ou envoyer directement via WhatsApp</a>
-</div>
+    <!-- Écran 3 : Nom, message et validation -->
+    <div id="screen3" class="screen">
+        <h2>C'est noté ! 🥂</h2>
+        <p>Mets ton prénom et ce que tu penses pour valider.</p>
+        <input type="text" id="nameInput" placeholder="Ton prénom...">
+        <textarea id="messageInput" rows="4" placeholder="Dis-moi ce que tu en penses ou ce que tu aimerais faire..."></textarea>
+        <button class="btn-oui" onclick="sendWhatsApp()">Confirmer mon choix</button>
+    </div>
 
-<script>
-    function showScreen(screenId) {
-        document.getElementById('screen1').style.display = 'none';
-        document.getElementById('screen2').style.display = 'none';
-        document.getElementById('screen3').style.display = 'none';
-        document.getElementById(screenId).style.display = 'block';
-    }
+    <script>
+        let selectedTime = "non défini";
 
-    function moveButton() {
-        const btnNo = document.getElementById('btn-no');
-        const x = Math.random() * 200 - 100;
-        const y = Math.random() * 200 - 100;
-        btnNo.style.transform = `translate(${x}px, ${y}px)`;
-    }
+        function nextScreen(screenNumber) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + screenNumber).classList.add('active');
+        }
 
-    function sendWhatsApp() {
-        const name = document.getElementById('guest-name').value || "Quelqu'un";
-        const time = document.querySelector('input[name="time"]:checked').value;
-        const text = `Coucou ! Je confirme pour notre date à Libreville. Je choisis le créneau de ${time}. Signé : ${name}`;
-        const myPhoneNumber = "24174492629"; 
-        const url = `https://wa.me/${myPhoneNumber}?text=${encodeURIComponent(text)}`;
-        window.location.href = url;
-    }
-</script>
+        function selectTime(button, time) {
+            document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+            button.classList.add('selected');
+            selectedTime = time;
+        }
 
+        function sendWhatsApp() {
+            const name = document.getElementById('nameInput').value || "Quelqu'un";
+            const message = document.getElementById('messageInput').value || "Aucun message particulier";
+            
+            // Ton numéro est bien intégré ici
+            const phone = "24174492629"; 
+            
+            const text = `🎉 *Invitation validée* !\n\n👤 *Nom* : ${name}\n⏰ *Horaire* : ${selectedTime}\n💬 *Message* : ${message}`;
+            
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+            window.location.href = url;
+        }
+    </script>
 </body>
 </html>
